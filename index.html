@@ -587,19 +587,10 @@
 <footer>
   <div class="wrap foot">
     <span>© <span id="y"></span> Полина Королева. Рада знакомству ☺️</span>
-    <span><a href="https://prism-cycle-020.notion.site/Polina-Koroleva-237854a8711b80e4bbe1d7f4b1e83b44" target="_blank" rel="noopener">English version</a> · <a href="https://prism-cycle-020.notion.site/9c0ba5e2abf44bafab506f29098abe75" target="_blank" rel="noopener">Резюме в Notion</a></span>
   </div>
 </footer>
 
 <script>
-  // фото: сначала локальный photo.jpg, затем копия из Notion, иначе монограмма
-  (function(){
-    var img=document.getElementById('photo'), frame=document.getElementById('frame'), tried=false;
-    var notion="https://prism-cycle-020.notion.site/image/https%3A%2F%2Fprod-files-secure.s3.us-west-2.amazonaws.com%2Fbbabd149-7db8-4ebf-9d4d-406048e06bdf%2F53240943-8930-4ddd-9864-5d224ca9ad08%2F%25D0%25BA%25D0%25B2%25D0%25B0%25D0%25B4%25D1%2580%25D0%25B0%25D1%2582_%25D1%2584%25D0%25BE%25D1%2582%25D0%25BE-min.png?id=9c0ba5e2-abf4-4baf-ab50-6f29098abe75&table=block&spaceId=bbabd149-7db8-4ebf-9d4d-406048e06bdf&width=600&cache=v2";
-    img.onerror=function(){ if(!tried){tried=true; img.src=notion;} else frame.classList.add('noimg'); };
-    if(img.complete && img.naturalWidth===0) img.onerror();
-  })();
-
   document.getElementById('y').textContent=new Date().getFullYear();
 
   var nav=document.getElementById('nav');
