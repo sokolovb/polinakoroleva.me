@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Полина Королева — экономист, преподаватель, методист</title>
+<meta name="description" content="Полина Королева — старший преподаватель НИУ ВШЭ и ICEF, методист и спикер. 10 лет преподавания экономики и математики. Занятия, образовательные проекты, ИИ в образовании.">
+<meta property="og:title" content="Полина Королева — экономика и образование">
+<meta property="og:description" content="Преподаватель ВШЭ и ICEF, методист, руководитель образовательных проектов. Пишите в Telegram: @apolinaryaplur">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f6f1ea">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%231f1d2b'/><text x='50' y='66' font-size='46' text-anchor='middle' fill='%23f6f1ea' font-family='Georgia,serif'>ПК</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f1ea; --paper:#fffdf9; --ink:#1f1d2b; --muted:#6b6676; --line:#e6ddd1;
+    --accent:#e2613f; --accent-2:#6d5bd0; --accent-3:#2f9e8f; --soft:#f1e7dc;
+    --radius:22px; --shadow:0 1px 2px rgba(31,29,43,.04),0 12px 40px -18px rgba(31,29,43,.18);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:700;line-height:1.1;letter-spacing:-.01em}
+  h2{font-size:clamp(32px,4.4vw,48px);margin-bottom:12px}
+  h3{font-size:22px;margin-bottom:6px}
+  .eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+  .lead{color:var(--muted);max-width:640px;font-size:18px}
+  section{padding:96px 0}
+  .sec-head{margin-bottom:44px}
+  .sec-head .eyebrow{display:block;margin-bottom:10px}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:50;background:rgba(246,241,234,.82);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+  nav.scrolled{border-color:var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{font-family:"Playfair Display",serif;font-weight:700;font-size:20px;text-decoration:none}
+  .logo span{color:var(--accent)}
+  .nav-links{display:flex;gap:28px;list-style:none;font-size:15px;font-weight:500}
+  .nav-links a{text-decoration:none;color:var(--muted);transition:color .2s}
+  .nav-links a:hover{color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s;border:1.5px solid var(--ink);cursor:pointer}
+  .btn-dark{background:var(--ink);color:var(--bg)}
+  .btn-dark:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px rgba(31,29,43,.6)}
+  .btn-ghost{background:transparent}
+  .btn-ghost:hover{background:var(--ink);color:var(--bg)}
+  .btn-sm{padding:10px 18px;font-size:14px}
+  .burger{display:none;background:none;border:0;font-size:26px;cursor:pointer;color:var(--ink)}
+
+  /* hero */
+  .hero{padding:72px 0 88px;position:relative;overflow:hidden}
+  .blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;z-index:0;pointer-events:none}
+  .b1{width:460px;height:460px;background:#f7b9a4;top:-120px;right:-80px}
+  .b2{width:380px;height:380px;background:#c9c0f3;bottom:-160px;right:280px}
+  .b3{width:300px;height:300px;background:#bfe6dc;top:120px;left:-140px}
+  .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.25fr .9fr;gap:56px;align-items:center}
+  .tag{display:inline-flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);padding:8px 14px;border-radius:999px;font-size:14px;font-weight:600;margin-bottom:26px}
+  .dot{width:8px;height:8px;border-radius:50%;background:#35b36b;box-shadow:0 0 0 4px rgba(53,179,107,.18);animation:pulse 2s infinite}
+  @keyframes pulse{50%{box-shadow:0 0 0 8px rgba(53,179,107,0)}}
+  .hero h1{font-size:clamp(46px,7vw,84px);margin-bottom:22px}
+  .hero h1 em{font-style:italic;font-weight:500;color:var(--accent-2)}
+  .hero p.lead{margin-bottom:34px}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+  .portrait{position:relative;justify-self:center}
+  .portrait .frame{width:min(380px,80vw);aspect-ratio:4/5;border-radius:200px 200px var(--radius) var(--radius);overflow:hidden;background:linear-gradient(160deg,#f3c7b6,#cfc6f5 60%,#bfe6dc);box-shadow:var(--shadow);border:6px solid var(--paper)}
+  .portrait img{width:100%;height:100%;object-fit:cover}
+  .portrait .mono{width:100%;height:100%;display:none;align-items:center;justify-content:center;font-family:"Playfair Display",serif;font-size:120px;color:rgba(31,29,43,.75)}
+  .portrait .frame.noimg img{display:none}
+  .portrait .frame.noimg .mono{display:flex}
+  .sticker{position:absolute;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 16px;box-shadow:var(--shadow);font-size:14px;font-weight:600;display:flex;align-items:center;gap:10px}
+  .sticker b{font-family:"Playfair Display",serif;font-size:26px;line-height:1}
+  .s1{left:-40px;bottom:60px}
+  .s2{right:-28px;top:44px}
+  .float{animation:float 6s ease-in-out infinite}
+  .float.d{animation-delay:-3s}
+  @keyframes float{50%{transform:translateY(-10px)}}
+
+  /* marquee */
+  .marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--ink);color:var(--bg);overflow:hidden;white-space:nowrap;padding:18px 0}
+  .marquee-track{display:inline-flex;gap:48px;animation:marq 38s linear infinite;font-family:"Playfair Display",serif;font-size:22px;font-style:italic}
+  .marquee-track span::after{content:"✦";margin-left:48px;color:var(--accent);font-style:normal}
+  @keyframes marq{to{transform:translateX(-50%)}}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-1px}
+  .stat{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .stat b{display:block;font-family:"Playfair Display",serif;font-size:46px;line-height:1;margin-bottom:8px}
+  .stat span{color:var(--muted);font-size:15px}
+
+  /* services */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:30px;transition:transform .25s,box-shadow .25s}
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:24px;margin-bottom:18px;background:var(--soft)}
+  .card p{color:var(--muted);font-size:15.5px}
+  .card.feature{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .card.feature p{color:#c9c4d6}
+  .card.feature .ico{background:rgba(255,255,255,.1)}
+  .card .more{display:inline-block;margin-top:16px;font-weight:600;font-size:15px;text-decoration:none;border-bottom:1.5px solid currentColor}
+
+  /* timeline */
+  .timeline{display:grid;gap:18px}
+  .job{display:grid;grid-template-columns:200px 1fr;gap:32px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:32px}
+  .job .when{font-weight:700;color:var(--accent)}
+  .job .org{font-size:14px;color:var(--muted);margin-top:4px}
+  .job ul{list-style:none;margin-top:14px;display:grid;gap:8px}
+  .job li{padding-left:22px;position:relative;font-size:15.5px}
+  .job li::before{content:"";position:absolute;left:0;top:10px;width:8px;height:8px;border-radius:50%;background:var(--accent-2)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .chip{background:var(--soft);padding:6px 12px;border-radius:999px;font-size:13.5px;font-weight:500}
+  details{margin-top:16px;border-top:1px dashed var(--line);padding-top:14px}
+  summary{cursor:pointer;font-weight:600;font-size:15px;list-style:none;display:flex;align-items:center;gap:8px}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"+";display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:15px;transition:transform .2s}
+  details[open] summary::before{transform:rotate(45deg)}
+
+  /* projects */
+  .proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .proj{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:30px;display:flex;flex-direction:column}
+  .proj .meta{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-3);margin-bottom:10px}
+  .proj p{color:var(--muted);font-size:15.5px}
+  .proj ul{margin:12px 0 0 18px;font-size:15px;color:var(--muted)}
+  .proj .links{margin-top:auto;padding-top:18px;display:flex;flex-wrap:wrap;gap:14px;font-size:14px;font-weight:600}
+  .proj .links a{text-decoration:none;border-bottom:1.5px solid var(--line)}
+  .proj .links a:hover{border-color:var(--ink)}
+  .proj.wide{grid-column:1/-1;background:linear-gradient(135deg,#fff3ec,#f1edff)}
+  .highlight{font-family:"Playfair Display",serif;font-size:28px;color:var(--ink);margin:12px 0 4px}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+  .panel h3{margin-bottom:16px}
+  .list{list-style:none;display:grid;gap:14px}
+  .list li{font-size:15.5px;border-bottom:1px solid var(--line);padding-bottom:14px}
+  .list li:last-child{border:0;padding-bottom:0}
+  .list small{display:block;color:var(--muted);font-size:14px}
+  .schools{display:flex;flex-wrap:wrap;gap:10px}
+  .schools span{border:1.5px solid var(--ink);border-radius:999px;padding:8px 16px;font-weight:600;font-size:14.5px}
+  .schools span i{font-style:normal;color:var(--muted);font-weight:500;margin-left:6px}
+
+  /* education */
+  .edu{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .edu .panel .yr{font-family:"Playfair Display",serif;font-size:40px;color:var(--accent-2);line-height:1;margin-bottom:12px}
+  .edu .panel p{color:var(--muted);font-size:15px}
+  .pubs{margin-top:18px}
+  .pubs li{font-size:15px}
+
+  /* skills */
+  .skills-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}
+  .skill-tags{display:flex;flex-wrap:wrap;gap:10px}
+  .skill-tags span{background:var(--paper);border:1px solid var(--line);padding:10px 16px;border-radius:14px;font-weight:500;font-size:15px}
+  .lang{display:grid;gap:14px}
+  .lang-row{display:grid;grid-template-columns:140px 1fr;align-items:center;gap:14px;font-size:15px;font-weight:500}
+  .bar{height:8px;background:var(--soft);border-radius:999px;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent-2));width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+  .in .bar i{width:var(--w)}
+
+  /* hobbies */
+  .hob{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .hob .panel ul{list-style:none;display:grid;gap:10px;font-size:15px}
+  .hob .panel li small{color:var(--muted);display:block}
+  .medal{display:inline-block;background:#fff1c9;color:#8a6200;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;margin-left:6px}
+  .emoji-row{display:flex;flex-wrap:wrap;gap:10px}
+  .emoji-row span{background:var(--soft);border-radius:14px;padding:10px 14px;font-size:15px;font-weight:500}
+
+  /* quote */
+  .quote{text-align:center;padding:96px 0}
+  .quote blockquote{font-family:"Playfair Display",serif;font-style:italic;font-size:clamp(26px,3.6vw,40px);line-height:1.3;max-width:860px;margin:0 auto}
+  .quote cite{display:block;margin-top:22px;font-style:normal;color:var(--muted);font-size:15px}
+
+  /* contact */
+  .contact{background:var(--ink);color:var(--bg);border-radius:36px;padding:72px 56px;position:relative;overflow:hidden}
+  .contact .blob{opacity:.35}
+  .contact h2{font-size:clamp(36px,5.4vw,64px);position:relative}
+  .contact p{color:#c9c4d6;max-width:560px;margin:14px 0 34px;position:relative}
+  .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;position:relative}
+  .c-item{display:block;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:22px;text-decoration:none;transition:background .2s,transform .2s}
+  .c-item:hover{background:rgba(255,255,255,.12);transform:translateY(-3px)}
+  .c-item small{display:block;color:#a8a2b8;font-size:13px;margin-bottom:6px;text-transform:uppercase;letter-spacing:.1em;font-weight:700}
+  .c-item b{font-size:17px;word-break:break-all}
+  .prefs{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;position:relative}
+  .prefs span{border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:7px 14px;font-size:14px;color:#ddd8e8}
+
+  footer{padding:40px 0 56px;color:var(--muted);font-size:14px}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  .foot a{text-decoration:none}
+  .foot a:hover{color:var(--ink)}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.bar i{width:var(--w)}}
+
+  /* responsive */
+  @media (max-width:960px){
+    .hero-grid,.skills-grid{grid-template-columns:1fr}
+    .portrait{order:-1}
+    .cards,.edu,.hob,.contact-grid{grid-template-columns:1fr 1fr}
+    .stats{grid-template-columns:1fr 1fr}
+    .job{grid-template-columns:1fr;gap:8px}
+  }
+  @media (max-width:760px){
+    body{font-size:16px}
+    section{padding:72px 0}
+    .nav-links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 24px 20px}
+    .nav-links.open{display:flex}
+    .nav-links a{display:block;padding:12px 0;font-size:17px;color:var(--ink)}
+    .burger{display:block}
+    .nav-in .btn{display:none}
+    .cards,.edu,.hob,.contact-grid,.proj-grid,.two{grid-template-columns:1fr}
+    .s1{left:-6px;bottom:24px}.s2{right:-6px;top:20px}
+    .portrait .frame{width:min(260px,70vw)}
+    .hero{padding:40px 0 64px}
+    .contact{padding:48px 24px;border-radius:28px}
+    .lang-row{grid-template-columns:110px 1fr}
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="logo">Полина<span>.</span></a>
+    <ul class="nav-links" id="menu">
+      <li><a href="#services">Чем помогу</a></li>
+      <li><a href="#experience">Опыт</a></li>
+      <li><a href="#projects">Проекты</a></li>
+      <li><a href="#education">Образование</a></li>
+      <li><a href="#about">Обо мне</a></li>
+      <li><a href="#contact">Контакты</a></li>
+    </ul>
+    <a href="https://t.me/apolinaryaplur" class="btn btn-dark btn-sm" target="_blank" rel="noopener">Написать в Telegram</a>
+    <button class="burger" id="burger" aria-label="Меню">☰</button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <div class="tag"><i class="dot"></i> Открыта к новым проектам и ученикам</div>
+      <h1>Полина Королева — <em>объясняю экономику</em> так, что её хочется понимать</h1>
+      <p class="lead">Старший преподаватель НИУ ВШЭ и ICEF (University of London), методист, руководитель образовательных проектов и спикер. Развиваю свободное современное образование и науку. Верю в независимое, толерантное и критически мыслящее поколение.</p>
+      <div class="hero-cta">
+        <a href="https://t.me/apolinaryaplur" class="btn btn-dark" target="_blank" rel="noopener">Записаться на занятие →</a>
+        <a href="#projects" class="btn btn-ghost">Смотреть проекты</a>
+      </div>
+    </div>
+    <div class="portrait reveal">
+      <div class="frame" id="frame">
+        <img id="photo" src="photo.jpg" alt="Полина Королева" loading="eager">
+        <div class="mono">ПК</div>
+      </div>
+      <div class="sticker s1 float"><b>10</b> лет преподавания<br>в Вышке</div>
+      <div class="sticker s2 float d">🎓 ВШЭ × ICEF</div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Микроэкономика</span><span>Макроэкономика</span><span>Теория игр</span><span>Финансовая грамотность</span><span>ИИ в образовании</span><span>Олимпиадная экономика</span><span>Методология</span><span>Публичные выступления</span>
+    <span>Микроэкономика</span><span>Макроэкономика</span><span>Теория игр</span><span>Финансовая грамотность</span><span>ИИ в образовании</span><span>Олимпиадная экономика</span><span>Методология</span><span>Публичные выступления</span>
+  </div>
+</div>
+
+<section style="padding-top:56px;padding-bottom:0">
+  <div class="wrap stats reveal">
+    <div class="stat"><b data-count="10">0</b><span>лет преподавания экономики и математики в ВШЭ</span></div>
+    <div class="stat"><b data-count="1.5" data-suffix=" млн">0</b><span>школьников — участники олимпиады по финграмотности, где я была главным методистом</span></div>
+    <div class="stat"><b data-count="5">0</b><span>школ: Лицей ВШЭ, Летово, 57, Хорошкола, Гимназия Примакова</span></div>
+    <div class="stat"><b data-count="3">0</b><span>года в жюри заключительного этапа ВсОШ по экономике</span></div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Чем могу помочь</span>
+      <h2>Форматы сотрудничества</h2>
+      <p class="lead">Работаю удалённо и готова к командировкам. Рада коллаборациям — от индивидуальных занятий до запуска образовательных программ под ключ.</p>
+    </div>
+    <div class="cards">
+      <div class="card feature reveal">
+        <div class="ico">📚</div>
+        <h3>Занятия и репетиторство</h3>
+        <p>Экономика и математика для школьников и студентов: подготовка к олимпиадам, экзаменам University of London, поступлению в экономические вузы.</p>
+        <a class="more" href="https://t.me/apolinaryaplur" target="_blank" rel="noopener">Записаться →</a>
+      </div>
+      <div class="card reveal">
+        <div class="ico">🧭</div>
+        <h3>Руководство проектами</h3>
+        <p>Полный цикл образовательной программы: концепция, команда, контент, реализация и анализ обратной связи — как в летней школе I love Economics.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico">🛠️</div>
+        <h3>Методология и курсы</h3>
+        <p>Разработка программ, заданий и учебных материалов, онлайн-курсы, олимпиадные задачи. Адаптирую сложные университетские темы для любого возраста.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico">🤖</div>
+        <h3>ИИ в образовании</h3>
+        <p>Создаю учебные материалы с помощью нейросетей, учу преподавателей промптингу и факт-чекингу, оптимизирую учебные процессы.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico">🎤</div>
+        <h3>Выступления</h3>
+        <p>Спикер образовательных форумов и проектов: «Пригласи учёного» МИЭФ, «Большая перемена», «Университет детей», форум по финграмотности во Владивостоке.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico">⚖️</div>
+        <h3>Экспертиза и жюри</h3>
+        <p>Оценка олимпиадных и исследовательских работ, экспертиза учебных материалов, научное руководство проектами школьников.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" style="background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Опыт работы</span>
+      <h2>Где я преподаю</h2>
+    </div>
+    <div class="timeline">
+      <article class="job reveal" style="background:var(--bg)">
+        <div><div class="when">с 2020</div><div class="org">ВШЭ × University of London</div></div>
+        <div>
+          <h3>Senior Lecturer, ICEF</h3>
+          <p style="color:var(--muted)">Преподавание на английском: занятия и офисные часы, подготовка к экзаменам UoL, оценивание, учебные материалы. Отличные отзывы студентов.</p>
+          <div class="chips">
+            <span class="chip">Microeconomics 1 &amp; 2</span><span class="chip">Macroeconomics 2</span><span class="chip">Economic Theory</span>
+          </div>
+          <details>
+            <summary>Все курсы</summary>
+            <ul>
+              <li>Microeconomics 1 — 2 курс, ICEF</li>
+              <li>Microeconomics 2 — 3 курс, ICEF</li>
+              <li>Macroeconomics 2 — 3 курс, ICEF</li>
+              <li>Microeconomics — 1 курс, Высшая школа бизнеса, программа Management and Digital Innovation</li>
+              <li>Economic theory — 1 курс, ФМЭиМП, программа World Politics</li>
+              <li>Economic theory — 2 курс, ФКН, программа Data Science and Business Analytics</li>
+            </ul>
+          </details>
+        </div>
+      </article>
+      <article class="job reveal" style="background:var(--bg)">
+        <div><div class="when">с 2017</div><div class="org">ВШЭ, Департамент теоретической экономики</div></div>
+        <div>
+          <h3>Старший преподаватель</h3>
+          <p style="color:var(--muted)">Семинары на русском и английском, подготовка к контрольным и экзаменам, методические материалы, карьерные консультации и поддержка студентов.</p>
+          <ul>
+            <li>Микроэкономика, 1–2 курс ФЭН (англ.) — 7 лет</li>
+            <li>Майнор «Микроэкономика», 2 курс (рус.) — 4 года</li>
+            <li>Майнор «Макроэкономика», 2 курс (рус.) — 1 год</li>
+          </ul>
+          <details>
+            <summary>Учебный ассистент</summary>
+            <ul>
+              <li>Математический анализ — 1 курс ФЭН</li>
+              <li>Теория игр — 3 курс ФЭН</li>
+              <li>Микроэкономика — 1–3 курс ФМЭиП, 1 курс ФЭН</li>
+              <li>Экономика информации — 4 курс ФЭН</li>
+            </ul>
+          </details>
+        </div>
+      </article>
+      <div class="two">
+        <div class="panel reveal" style="background:var(--bg)">
+          <h3>🏅 Олимпиадное движение</h3>
+          <ul class="list">
+            <li>Жюри заключительного этапа ВсОШ по экономике<small>2021, 2022, 2024</small></li>
+            <li>Жюри олимпиад «Своими словами», «Ступени», «Я — профессионал», «Высшая лига», «Высшая проба», Подмосковной олимпиады, регионального этапа ВсОШ, конкурса РЭШ</li>
+            <li>Жюри студенческой конференции «The Youth in Science: Challenges and Prospects»</li>
+            <li>Преподаватель ЛЭШ ILE, Выездной экономической школы, Олмат</li>
+            <li>Тренер сборной Московской области по экономике, ОЦ «Взлёт»<small>2021–2022</small></li>
+          </ul>
+        </div>
+        <div class="panel reveal" style="background:var(--bg)">
+          <h3>🏫 Школы</h3>
+          <div class="schools">
+            <span>Лицей ВШЭ<i>2019–2022</i></span>
+            <span>Гимназия Примакова<i>2021–2022</i></span>
+            <span>Хорошкола<i>2022–2023</i></span>
+            <span>57 школа<i>2022–2023</i></span>
+            <span>Летово<i>2022–2024</i></span>
+          </div>
+          <p style="color:var(--muted);font-size:15px;margin-top:22px">Эксперт кафедры исследовательской и проектной деятельности Лицея ВШЭ: веду семинар для 10 класса и сопровождаю индивидуальные выпускные работы по экономике — от идеи до защиты. Мои ученики становились призёрами конкурса «Высший пилотаж».</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Мои проекты</span>
+      <h2>Что я создала</h2>
+      <p class="lead">Авторские курсы, школы, олимпиады и исследования — всё, что делает экономику ближе и понятнее.</p>
+    </div>
+    <div class="proj-grid">
+      <article class="proj wide reveal">
+        <div class="meta">с 2022 · в процессе</div>
+        <h3>Пособие для преподавателей финансовой грамотности с применением нейросетей</h3>
+        <p>Учебно-методические материалы, созданные с помощью ИИ, для преподавания финграмотности. Оптимизация учебных процессов и развитие у преподавателей навыков промптинга и факт-чекинга. Я — руководитель проекта: ставлю задачи, формирую ТЗ по главам, провожу экспертизу материалов и продвигаю проект.</p>
+        <div class="links"><a href="https://polar-beluga-4b1.notion.site/8dcbe8d5c3734f5da2fd7f69248b8b16?v=dc794d19bd304bf9b80af8f9ff5c7f8d" target="_blank" rel="noopener">Содержание пособия ↗</a></div>
+      </article>
+      <article class="proj reveal">
+        <div class="meta">2022–2023 · Учи.ру × Банк России</div>
+        <h3>Онлайн-олимпиада по финансовой грамотности</h3>
+        <p>Главный методист: разработка заданий, работа в Figma, проведение олимпиады в Лицее ВШЭ, Гимназии Примакова и Хорошколе.</p>
+        <div class="highlight">1,5 млн+ участников</div>
+        <div class="links"><a href="https://finance.uchi.ru/" target="_blank" rel="noopener">finance.uchi.ru ↗</a><a href="https://mel.fm/blog/uchi-ru/91064-9filmov-imultikov-kotoryye-nauchat-rebenka-schitat-dengi-inetolko-chuzhiye" target="_blank" rel="noopener">Статья для «Мела» ↗</a></div>
+      </article>
+      <article class="proj reveal">
+        <div class="meta">с 2020 · МИЭФ, ФЭН ВШЭ</div>
+        <h3>Авторский курс «Дополнительные главы экономики»</h3>
+        <p>Теория игр в действии: конкурентное поведение и стратегические решения. Концепция, программа и материалы; адаптация университетских тем для 10–11 классов. 4 года преподавания лицеистам ВШЭ и онлайн-курс, записанный с МИЭФ.</p>
+        <div class="links"><a href="https://icef.hse.ru/game-theory/" target="_blank" rel="noopener">Страница курса ↗</a><a href="https://www.youtube.com/playlist?list=PLv7SHSuU667wwB80mrBLtTf5sDHwSGVHh" target="_blank" rel="noopener">Плейлист на YouTube ↗</a></div>
+      </article>
+      <article class="proj reveal">
+        <div class="meta">2020–2023</div>
+        <h3>Летняя экономическая школа I love Economics</h3>
+        <p>Руководитель образовательного контента программы «Экономика». Полный цикл: создание, реализация, анализ фидбэка. Подбор и управление командой, методист, редактор, лектор.</p>
+        <div class="links"><a href="https://lesh.info/" target="_blank" rel="noopener">lesh.info ↗</a><a href="https://vk.com/wall-11404717_3544" target="_blank" rel="noopener">Пост о школе ↗</a></div>
+      </article>
+      <article class="proj reveal">
+        <div class="meta">2021–2023 · бесплатно</div>
+        <h3>Экономическая школа ФЭН</h3>
+        <p>Бесплатные онлайн- и офлайн-курсы по экономике для школ Москвы, Подмосковья и Екатеринбурга. Результат — экономическое мышление, успехи на олимпиадах и поступление в лучшие вузы.</p>
+        <div class="links"><a href="https://vk.com/wall10828919_6460" target="_blank" rel="noopener">Подробнее ↗</a></div>
+      </article>
+      <article class="proj reveal">
+        <div class="meta">2022 · Учи.ру</div>
+        <h3>Финансовая грамотность для первоклассников</h3>
+        <p>Эксперт-методист: адаптация курса Учи.ру для учеников 1 класса.</p>
+        <div class="links"><a href="https://subjects.uchi.ru/courses/financial_literacy" target="_blank" rel="noopener">Курс ↗</a></div>
+      </article>
+      <article class="proj reveal">
+        <div class="meta">апрель 2024 · Владивосток</div>
+        <h3>Форум «Мама, папа, я — финансово грамотная семья»</h3>
+        <p>Почётный гость и спикер форума, автор буклета для детей и родителей.</p>
+        <div class="links"><a href="https://primorsky.ru/news/294613/" target="_blank" rel="noopener">О форуме ↗</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="education" style="background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Образование</span>
+      <h2>Чему училась сама</h2>
+    </div>
+    <div class="edu">
+      <div class="panel reveal" style="background:var(--bg)">
+        <div class="yr">2019</div>
+        <h3>Магистр экономики, ВШЭ</h3>
+        <p>Исследовательская программа «Экономика». <b>Диплом с отличием.</b><br>Диссертация: «Vertical relations in the search market».</p>
+      </div>
+      <div class="panel reveal" style="background:var(--bg)">
+        <div class="yr">2017</div>
+        <h3>Бакалавр экономики, ВШЭ</h3>
+        <p>Исследовательский поток, специализация «Прикладная микроэкономика: рынки и институты». ВКР: «Экспериментальная экономика реформ».</p>
+      </div>
+      <div class="panel reveal" style="background:var(--bg)">
+        <div class="yr">2021</div>
+        <h3>Профпереподготовка, ВШЭ и ЦПМ</h3>
+        <p>«Математическое образование», факультет математики ВШЭ и Центр педагогического мастерства. 🏆 Победа в грантовом конкурсе Лицея ВШЭ на обучение.</p>
+      </div>
+    </div>
+    <div class="two" style="margin-top:18px">
+      <div class="panel reveal" style="background:var(--bg)">
+        <h3>📄 Научные статьи</h3>
+        <ul class="list pubs">
+          <li>Королева П. А. От теории игр к педагогической практике: эксперимент учителя экономики // Отечественная и зарубежная педагогика. 2025. Т. 1, № 6 (109). С. 16–28.<small>doi: 10.24412/2224-0772-2025-109-16-28</small></li>
+          <li>Володин А. А., Федоренко В. И., Королева П. А. Закупки для государственных нужд, их особенности и применяемые методы // Российский экономический интернет-журнал. 2019. № 1.</li>
+        </ul>
+      </div>
+      <div class="panel reveal" style="background:var(--bg)">
+        <h3>📈 Повышение квалификации</h3>
+        <ul class="list">
+          <li>Инструменты искусственного интеллекта без программирования для преподавателей и исследователей</li>
+          <li>Управление качеством образования: предметная и цифровая компетентность учителей математики</li>
+          <li>Методика работы с одарёнными детьми</li>
+          <li>Диагностика профессиональных компетенций педагогов — повышенный уровень</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Навыки</span>
+      <h2>С чем я прихожу в команду</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="reveal">
+        <div class="skill-tags">
+          <span>⚡ Быстро учусь новому</span>
+          <span>💛 Влюблена в ИИ</span>
+          <span>🎤 Публичные выступления</span>
+          <span>🤝 Работа в команде и управление командой</span>
+          <span>💡 Понятно объясню даже очень сложные вещи</span>
+          <span>Office</span><span>LaTeX</span><span>R</span><span>Figma</span><span>RapidMiner</span>
+        </div>
+      </div>
+      <div class="panel lang reveal">
+        <div class="lang-row">🇷🇺 Русский<div class="bar"><i style="--w:100%"></i></div></div>
+        <div class="lang-row">🇬🇧 Английский<div class="bar"><i style="--w:90%"></i></div></div>
+        <div class="lang-row">🇫🇷 Французский<div class="bar"><i style="--w:30%"></i></div></div>
+        <div class="lang-row">🇬🇷 Греческий<div class="bar"><i style="--w:14%"></i></div></div>
+        <div class="lang-row">🇪🇸 Испанский<div class="bar"><i style="--w:14%"></i></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Вне аудитории</span>
+      <h2>Обо мне</h2>
+      <p class="lead">Выносливость, которую требует триатлон, хорошо помогает и в преподавании.</p>
+    </div>
+    <div class="hob">
+      <div class="panel reveal">
+        <h3>🏊‍♀️🚴‍♀️🏃‍♀️ Триатлон</h3>
+        <ul>
+          <li>Ironstar 1/8 Лужники<small>весна 2023</small></li>
+          <li>Ironstar 1/8 Завидово<small>лето 2023</small></li>
+          <li>Ironstar Sprint Сочи<small>осень 2023</small></li>
+          <li>Ironstar Olympic 1/4 Тюмень<small>лето 2024</small></li>
+        </ul>
+      </div>
+      <div class="panel reveal">
+        <h3>🌊 Заплывы</h3>
+        <ul>
+          <li>Night Swim, Москва — 3600 м за 90 мин <span class="medal">2 место</span><small>май 2023</small></li>
+          <li>Night Swim, Москва — 3200 м за 90 мин <span class="medal">3 место</span><small>май 2024</small></li>
+          <li>Swimstar 1 mile — Самара и Крылатское<small>2023</small></li>
+          <li>Плещеево озеро и Босфор 🔥<small>2024</small></li>
+        </ul>
+      </div>
+      <div class="panel reveal">
+        <h3>✨ А ещё</h3>
+        <div class="emoji-row">
+          <span>🌄 Треккинг</span><span>⛰️ Путешествия</span><span>🏂 Сноуборд</span><span>⛷️ Беговые лыжи</span><span>🎭 Театр</span><span>🩰 Опера и балет</span><span>🎻 Классическая музыка</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="quote reveal">
+  <div class="wrap">
+    <blockquote>«Понятно объясню даже очень сложные вещи — любому»</blockquote>
+    <cite>— мой главный принцип в преподавании</cite>
+  </div>
+</div>
+
+<section id="contact" style="padding-top:0">
+  <div class="wrap">
+    <div class="contact reveal">
+      <div class="blob b1"></div><div class="blob b2"></div>
+      <span class="eyebrow" style="position:relative">Контакты</span>
+      <h2 style="margin-top:10px">Давайте создавать вместе!</h2>
+      <p>Хотите заниматься со мной, запустить образовательный проект или пригласить на выступление? Пишите в Telegram — отвечаю быстрее всего.</p>
+      <div class="contact-grid">
+        <a class="c-item" href="https://t.me/apolinaryaplur" target="_blank" rel="noopener"><small>Telegram</small><b>@apolinaryaplur</b></a>
+        <a class="c-item" href="https://t.me/yourtutorpolina" target="_blank" rel="noopener"><small>Канал «Your tutor Polina»</small><b>@yourtutorpolina</b></a>
+        <a class="c-item" href="mailto:pakoroleva96@gmail.com"><small>Email</small><b>pakoroleva96@gmail.com</b></a>
+      </div>
+      <div class="prefs">
+        <span>🌍 Удалённая работа</span><span>✈️ Командировки</span><span>🙌 Коллаборации</span><span>📚 Индивидуальные занятия и курсы</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="y"></span> Полина Королева. Рада знакомству ☺️</span>
+    <span><a href="https://prism-cycle-020.notion.site/Polina-Koroleva-237854a8711b80e4bbe1d7f4b1e83b44" target="_blank" rel="noopener">English version</a> · <a href="https://prism-cycle-020.notion.site/9c0ba5e2abf44bafab506f29098abe75" target="_blank" rel="noopener">Резюме в Notion</a></span>
+  </div>
+</footer>
+
+<script>
+  // фото: сначала локальный photo.jpg, затем копия из Notion, иначе монограмма
+  (function(){
+    var img=document.getElementById('photo'), frame=document.getElementById('frame'), tried=false;
+    var notion="https://prism-cycle-020.notion.site/image/https%3A%2F%2Fprod-files-secure.s3.us-west-2.amazonaws.com%2Fbbabd149-7db8-4ebf-9d4d-406048e06bdf%2F53240943-8930-4ddd-9864-5d224ca9ad08%2F%25D0%25BA%25D0%25B2%25D0%25B0%25D0%25B4%25D1%2580%25D0%25B0%25D1%2582_%25D1%2584%25D0%25BE%25D1%2582%25D0%25BE-min.png?id=9c0ba5e2-abf4-4baf-ab50-6f29098abe75&table=block&spaceId=bbabd149-7db8-4ebf-9d4d-406048e06bdf&width=600&cache=v2";
+    img.onerror=function(){ if(!tried){tried=true; img.src=notion;} else frame.classList.add('noimg'); };
+    if(img.complete && img.naturalWidth===0) img.onerror();
+  })();
+
+  document.getElementById('y').textContent=new Date().getFullYear();
+
+  var nav=document.getElementById('nav');
+  addEventListener('scroll',function(){nav.classList.toggle('scrolled',scrollY>10)},{passive:true});
+
+  var menu=document.getElementById('menu');
+  document.getElementById('burger').onclick=function(){menu.classList.toggle('open')};
+  menu.querySelectorAll('a').forEach(function(a){a.onclick=function(){menu.classList.remove('open')}});
+
+  function countUp(el){
+    var target=parseFloat(el.dataset.count), suf=el.dataset.suffix||'', dec=target%1?1:0, t0=null;
+    function step(t){ if(!t0)t0=t; var p=Math.min((t-t0)/1400,1), e=1-Math.pow(1-p,3);
+      el.textContent=(target*e).toFixed(dec).replace('.',',')+suf; if(p<1)requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(!e.isIntersecting)return; e.target.classList.add('in');
+      e.target.querySelectorAll('[data-count]').forEach(countUp); io.unobserve(e.target); });
+  },{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+</script>
+</body>
+</html>
