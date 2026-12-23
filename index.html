@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
 <title>Полина Королева — экономист, преподаватель, методист</title>
+<link rel="canonical" href="https://polinakoroleva.me/">
 <meta name="description" content="Полина Королева — старший преподаватель НИУ ВШЭ и ICEF, методист и спикер. 10 лет преподавания экономики и математики. Занятия, образовательные проекты, ИИ в образовании.">
 <meta property="og:title" content="Полина Королева — экономика и образование">
 <meta property="og:description" content="Преподаватель ВШЭ и ICEF, методист, руководитель образовательных проектов. Пишите в Telegram: @apolinaryaplur">
@@ -189,10 +191,11 @@
   .foot a{text-decoration:none}
   .foot a:hover{color:var(--ink)}
 
-  /* reveal */
-  .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
-  .reveal.in{opacity:1;transform:none}
-  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.bar i{width:var(--w)}}
+  /* reveal: visible by default for no-JS / crawlers; hidden only when JS is on */
+  .reveal{opacity:1;transform:none}
+  .js .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+  .js .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal,.js .reveal{opacity:1;transform:none}.bar i{width:var(--w)}}
 
   /* responsive */
   @media (max-width:960px){
@@ -282,12 +285,17 @@
 
 <section style="padding-top:56px;padding-bottom:0">
   <div class="wrap stats reveal">
-    <div class="stat"><b data-count="10">0</b><span>лет преподавания экономики и математики в ВШЭ</span></div>
-    <div class="stat"><b data-count="1.5" data-suffix=" млн">0</b><span>школьников — участники олимпиады по финграмотности, где я была главным методистом</span></div>
-    <div class="stat"><b data-count="5">0</b><span>школ: Лицей ВШЭ, Летово, 57, Хорошкола, Гимназия Примакова</span></div>
-    <div class="stat"><b data-count="3">0</b><span>года в жюри заключительного этапа ВсОШ по экономике</span></div>
+    <div class="stat"><b data-count="10">10</b><span>лет преподавания экономики и математики в ВШЭ</span></div>
+    <div class="stat"><b data-count="1.5" data-suffix=" млн">1,5 млн</b><span>школьников — участники олимпиады по финграмотности, где я была главным методистом</span></div>
+    <div class="stat"><b data-count="5">5</b><span>школ: Лицей ВШЭ, Летово, 57, Хорошкола, Гимназия Примакова</span></div>
+    <div class="stat"><b data-count="3">3</b><span>года в жюри заключительного этапа ВсОШ по экономике</span></div>
   </div>
 </section>
+<script>
+  if(document.documentElement.classList.contains('js')){
+    document.querySelectorAll('[data-count]').forEach(function(el){el.textContent='0'});
+  }
+</script>
 
 <section id="services">
   <div class="wrap">
@@ -613,17 +621,39 @@
   document.getElementById('burger').onclick=function(){menu.classList.toggle('open')};
   menu.querySelectorAll('a').forEach(function(a){a.onclick=function(){menu.classList.remove('open')}});
 
+  function formatCount(el, value){
+    var target=parseFloat(el.dataset.count), suf=el.dataset.suffix||'', dec=target%1?1:0;
+    el.textContent=value.toFixed(dec).replace('.',',')+suf;
+  }
+  function showFinalStats(){
+    document.querySelectorAll('[data-count]').forEach(function(el){
+      formatCount(el, parseFloat(el.dataset.count));
+    });
+  }
+  function revealAll(){
+    document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')});
+    showFinalStats();
+  }
   function countUp(el){
-    var target=parseFloat(el.dataset.count), suf=el.dataset.suffix||'', dec=target%1?1:0, t0=null;
+    var target=parseFloat(el.dataset.count), t0=null;
     function step(t){ if(!t0)t0=t; var p=Math.min((t-t0)/1400,1), e=1-Math.pow(1-p,3);
-      el.textContent=(target*e).toFixed(dec).replace('.',',')+suf; if(p<1)requestAnimationFrame(step); }
+      formatCount(el, target*e); if(p<1)requestAnimationFrame(step); }
     requestAnimationFrame(step);
   }
-  var io=new IntersectionObserver(function(es){
-    es.forEach(function(e){ if(!e.isIntersecting)return; e.target.classList.add('in');
-      e.target.querySelectorAll('[data-count]').forEach(countUp); io.unobserve(e.target); });
-  },{threshold:.15});
-  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+  try{
+    if(!('IntersectionObserver' in window)){
+      revealAll();
+    }else{
+      var io=new IntersectionObserver(function(es){
+        es.forEach(function(e){ if(!e.isIntersecting)return; e.target.classList.add('in');
+          e.target.querySelectorAll('[data-count]').forEach(countUp); io.unobserve(e.target); });
+      },{threshold:.15});
+      document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+    }
+  }catch(err){
+    document.documentElement.classList.remove('js');
+    revealAll();
+  }
 </script>
 </body>
 </html>
